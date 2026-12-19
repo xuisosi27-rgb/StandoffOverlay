@@ -77,11 +77,7 @@ class OverlayService : Service() {
             setOnClickListener {
                 try {
                     if (Shizuku.pingBinder()) {
-                        Shizuku.newProcess(
-                            arrayOf("sh", "-c", "input swipe 500 500 500 500 10"),
-                            null,
-                            null
-                        ).waitFor()
+                        Runtime.getRuntime().exec(arrayOf("sh", "-c", "input swipe 500 500 500 500 10")).waitFor()
                         Toast.makeText(this@OverlayService, "Swipe OK", Toast.LENGTH_SHORT).show()
                     } else {
                         Toast.makeText(this@OverlayService, "Shizuku не запущен", Toast.LENGTH_SHORT).show()
